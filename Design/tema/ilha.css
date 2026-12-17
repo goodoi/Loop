@@ -14,6 +14,51 @@
   padding: 14px var(--edge) var(--edge);
   -webkit-font-smoothing: antialiased;
 }
+/* A camada de água persiste enquanto o conteúdo da ilha muda ou rola. */
+.island-frame {
+  position: relative; overflow: clip; border-radius: var(--loop-radius);
+  background: var(--loop-base); box-shadow: var(--loop-shadow);
+}
+.island-frame > .island {
+  position: relative; background: transparent; box-shadow: inset 0 0 0 1px var(--loop-rim);
+}
+.tide {
+  position: absolute; inset: 0; pointer-events: none; transform: translateY(100%);
+}
+.tide::before, .tide::after {
+  content: ""; position: absolute; inset: 0 -20%;
+  background: url("./arte/mare-fundo.svg") center / 100% 100% no-repeat;
+}
+.tide::after { background-image: url("./arte/mare.svg"); }
+@media (prefers-reduced-motion: no-preference) {
+  .loop-edge:not([data-closed]) .tide {
+    transition: transform var(--loop-enter) var(--loop-ease);
+  }
+  /* O nível responde primeiro. As duas curvas terminam o percurso em tempos diferentes. */
+  .loop-edge:not([data-closed]) .tide::before {
+    transition: transform var(--loop-tide) var(--loop-ease-in-out);
+  }
+  .loop-edge:not([data-closed]) .tide::after {
+    transition: transform calc(var(--loop-tide) + var(--loop-hover)) var(--loop-ease-in-out);
+  }
+  .loop-edge .tide[data-return]::before { transform: translateX(10%); }
+  .loop-edge .tide[data-return]::after { transform: translateX(-12%); }
+  .loop-edge[data-closed] .tide::before { transform: translateX(-9%); }
+  .loop-edge[data-closed] .tide::after { transform: translateX(10%); }
+  .loop-edge[data-closed] .tide[data-return]::before,
+  .loop-edge[data-closed] .tide[data-return]::after { transform: none; }
+  @starting-style {
+    .loop-edge .tide::before { transform: translateX(-9%); }
+    .loop-edge .tide::after { transform: translateX(10%); }
+  }
+  .loop-edge:has(:focus-visible) .tide,
+  .loop-edge:has(:focus-visible) .tide::before,
+  .loop-edge:has(:focus-visible) .tide::after { transition: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  /* Cancela também uma transição iniciada antes da troca de preferência. */
+  .tide, .tide::before, .tide::after { transition: none; }
+}
 /* A área de aproximação é maior que a aba desenhada na borda. */
 .island[data-state="compacta"] {
   width: min(var(--loop-compact), 100%); padding: 0; border-radius: 0;
@@ -25,14 +70,15 @@
   padding-top: var(--loop-edge-gap); box-sizing: border-box;
 }
 .loop-edge:has([data-state="aviso"]) { width: min(432px, 100%); }
-.loop-edge > .island {
+.loop-edge > .island-frame {
+  display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   transform-origin: center top;
   clip-path: inset(-24px -72px -90px round var(--loop-radius));
   transition: clip-path var(--loop-enter) var(--loop-ease),
               transform var(--loop-enter) var(--loop-ease), opacity var(--loop-hover);
 }
 .loop-edge[data-closed] { pointer-events: none; }
-.loop-edge[data-closed] > .island {
+.loop-edge[data-closed] > .island-frame {
   transform: translateY(calc(-1 * var(--loop-edge-gap)));
   clip-path: inset(0 calc(50% - 52px) calc(100% - 7px) round 0 0 12px 12px);
   opacity: 0; visibility: hidden;
@@ -63,13 +109,13 @@
 .edge-waves .wave-mid { fill: #167784; fill-opacity: .88; }
 .edge-waves .wave-front { fill: currentColor; }
 @media (prefers-reduced-motion: no-preference) {
-  :root:not(.reduce) .compact[data-alert] .edge-waves path {
+  .compact[data-alert] .edge-waves path {
     transform-box: fill-box; animation: loop-current calc(20 * var(--loop-enter)) linear infinite;
   }
-  :root:not(.reduce) .compact[data-alert] .edge-waves .wave-mid {
+  .compact[data-alert] .edge-waves .wave-mid {
     animation-duration: calc(30 * var(--loop-enter)); animation-direction: reverse;
   }
-  :root:not(.reduce) .compact[data-alert] .edge-waves .wave-front {
+  .compact[data-alert] .edge-waves .wave-front {
     animation-duration: calc(24 * var(--loop-enter));
   }
 }
@@ -126,11 +172,16 @@
 .island .rest-head h2 { font-size: 22px; }
 .island .list-day { font-size: 15px; color: var(--loop-muted); margin-top: 10px; }
 .island .datebar { gap: 6px; margin-top: 14px; }
-.island .deadline { display: flex; align-items: center; flex-wrap: wrap; column-gap: 9px; }
-.island .datebar .today { font-family: var(--loop-today-font); font-size: 18px; padding-top: .14em; }
-.island .date { color: var(--loop-muted); font-size: 16px; border-radius: 8px; gap: 5px; }
-.island .date time { white-space: nowrap; }
-.island .date .icon { margin-right: 3px; }
+.island .deadline {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px;
+  margin-top: 8px; font-size: 16px; color: var(--loop-muted);
+}
+.island .deadline .icon { width: 16px; height: 16px; }
+.island .datebar .today {
+  color: var(--loop-text); font: var(--loop-heading) 30px/1 var(--loop-today-font);
+  letter-spacing: -.035em; padding-top: .14em;
+}
+.island .date { color: var(--loop-muted); font-size: 16px; border-radius: 8px; gap: 10px; }
 .island .date:hover { color: var(--loop-text); }
 .island .datebar .icon { width: 17px; }
 .island .lead-title {
@@ -327,14 +378,7 @@
 .island .modes .icon { color: var(--loop-out); margin-left: auto; }
 .island .preview-mark { background: var(--loop-base); width: 100%; border-radius: var(--loop-round); padding-block: 12px; }
 .island .preview-mark .turtle { margin-inline: auto; }
-.island .switch { width: 100%; justify-content: space-between; margin: 20px 0; }
-.island .switch span { border-radius: var(--loop-round); width: 42px; padding: 3px; background: var(--loop-check); }
-.island .switch span::before {
-  content: ""; width: 18px; height: 18px; border-radius: 50%; background: var(--loop-base);
-  display: block; transition: transform var(--loop-hover);
-}
-.island .switch[aria-checked="true"] span { background: var(--loop-out); }
-.island .switch[aria-checked="true"] span::before { transform: translateX(18px); }
+.island .modes { margin-bottom: 20px; }
 @media (max-width: 510px), (hover: none) {
   .island:not([inert]) .entry { padding-bottom: 6px; }
   .island:not([inert]) .edit { padding-bottom: 2px; }
@@ -353,8 +397,7 @@
   .island { padding-top: 8px; }
   .agenda-face, .agenda-rest { padding-top: 8px; }
   .island .datebar { margin-top: 8px; }
-  .island .deadline { padding-block: 6px; }
-  .island .deadline .date { min-height: 28px; }
+  .island .deadline { margin-top: 4px; }
   .island .lead-title { font-size: 31px; }
   .island .lead-actions { gap: 4px; flex-wrap: wrap; }
   .island .lead-actions button { padding: 0 8px; gap: 5px; font-size: 15px; }
@@ -374,7 +417,6 @@
   .island .lead-actions .complete { padding-inline: 9px; }
   .island .more { gap: 3px; }
   .island .more-noun { display: none; }
-  .island .deadline .late::before { display: none; }
   .island .shortcut { display: none; }
   .island .panel-head .brand { width: 90px; }
   .island .entry { --column-gap: 8px; }

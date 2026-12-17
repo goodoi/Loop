@@ -35,7 +35,6 @@ a { text-decoration: none; color: inherit; }
   }
 }
 @keyframes reveal-scene { from { transform: scale(1.025); } }
-.reduce { --loop-enter: 0ms; --loop-hover: 0ms; --loop-press: 0ms; }
 .stage {
   display: flex; align-items: flex-start; justify-content: center;
   flex: 1; min-height: 0; width: 100%;
@@ -44,7 +43,7 @@ a { text-decoration: none; color: inherit; }
 .loop-edge:not([data-closed])::after {
   content: ""; position: absolute; top: 100%; inset-inline: 0; height: var(--reach, 0px);
 }
-.stage .island:focus-visible, .dock:focus-visible { outline: 3px solid white; outline-offset: 2px; }
+.stage .island-frame:has(> .island:focus-visible), .dock:focus-visible { outline: 3px solid white; outline-offset: 2px; }
 .dock {
   display: flex; align-items: center; justify-content: center; padding: 6px;
   color: #eef8f8; background: rgb(7 26 29 / .76); backdrop-filter: blur(24px);

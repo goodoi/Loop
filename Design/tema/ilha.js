@@ -8,7 +8,7 @@ const Loop = (() => {
   const icon = name => `<svg class="icon" aria-hidden="true" viewBox="0 0 256 256">${loopIcons[name]}</svg>`;
   const mark = (symbol = false) => `<img src="tema/marca/${symbol ? 'tartaruga' : 'loop'}-mini.svg"
     class="${symbol ? 'turtle' : 'brand'}" alt="Loop"
-    width="${symbol ? 40 : 104}" height="${symbol ? 25 : 26}" draggable="false">`;
+    width="${symbol ? 40 : 104}" height="${symbol ? 24 : 25}" draggable="false">`;
   const tool = (action, glyph, label, extra = '') => `<button type="button" data-action="${action}"
     class="tool" aria-label="${safe(label)}" title="${safe(label)}" ${extra}>${icon(glyph)}</button>`;
   const shortcut = '<span class="shortcut" aria-hidden="true"><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>L</kbd></span>';
@@ -18,7 +18,7 @@ const Loop = (() => {
   const shell = `<svg class="shell" aria-hidden="true" width="26" height="22" viewBox="0 0 26 22"
     fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
     <path class="shell-rim" d="M1.7 14.1C2.8 7.1 6.7 3 13 3s10.2 4.1 11.3 11.1c.4 1.3-.1 2.1-1.6 2.8a27 27 0 0 1-19.4 0c-1.5-.7-2-1.5-1.6-2.8Z"/>
-    <path class="shell-plates" d="M2 13.4Q13 18 24 13.4M7.4 4.5Q13 11 18.6 4.5M10.3 6.9Q7.2 10 7 14.8M15.7 6.9Q18.8 10 19 14.8"/>
+    <path class="shell-plates" d="M4.5 7.1Q8.7 8.6 12.5 12Q16.5 8 21.2 6.7M12.5 12V19"/>
     <path class="shell-check" d="m8.6 11.5 3 3 5.8-6" stroke-width="2"/>
   </svg>`;
   const top = (title, end = '') => `<div class="panel-head">
@@ -96,6 +96,14 @@ const Loop = (() => {
     </section>`;
   }
 
+  function setTide(water, count) {
+    const level = Math.min(count, 5) * 10;
+    if (water.dataset.level === String(level)) return;
+    if (water.hasAttribute('data-level')) water.toggleAttribute('data-return');
+    water.dataset.level = level;
+    water.style.transform = `translateY(${100 - level}%)`;
+  }
+
   function agenda({ items, dayTitle, shortDate, message, filtered = false }) {
     const [first, ...rest] = items;
     const more = rest.length ? `<button class="more" data-action="more">
@@ -112,17 +120,16 @@ const Loop = (() => {
       </div>
       <div class="lead" ${first ? `data-id="${first.id}"` : ''}>
       <div class="datebar">
-        <div class="deadline">
-          <button class="date" data-action="today" title="${shortDate} · Ver todas as pendências">
-            ${icon('clock')}<span${dayTitle === 'Hoje' ? ' class="today"' : ''}>${dayTitle}</span>
-            ${first ? `<time>às ${first.time}</time>` : ''}</button>
-          ${first ? `<span class="late">${safe(first.delay || '')}</span>` : ''}
-        </div>
+        <button class="date" data-action="today" title="${shortDate} · Ver todas as pendências">
+          ${dayTitle === 'Hoje' ? `<span class="today">Hoje</span><span>${shortDate}</span>` : dayTitle}
+        </button>
         <div class="end">
           ${tool('prev', 'caret-left', 'Dia anterior')}
           ${tool('next', 'caret-right', 'Próximo dia')}
         </div>
       </div>
+      ${first ? `<div class="deadline">${icon('clock')}<time>${first.time}</time>
+        <span class="late">${safe(first.delay || '')}</span></div>` : ''}
       ${first ? featured(first) : `<div class="empty">${mark(true)}<h1>${filtered ? 'Dia livre' : 'Tudo em dia'}</h1><p>${empty}</p></div>`}
       </div>
       ${message ? `<div class="feedback">${icon('check-circle')}${message}
@@ -204,7 +211,7 @@ const Loop = (() => {
       <button data-action="back" class="secondary wide">Voltar à agenda</button>`;
   }
 
-  function settings({ theme, motion }) {
+  function settings({ theme }) {
     return `${top('Aparência da ilha', mark(true))}
       <div class="modes">
         ${['escuro', 'claro'].map(mode => `<button data-action="theme" data-value="${mode}"
@@ -213,10 +220,8 @@ const Loop = (() => {
           ${mode === 'escuro' ? 'Escuro' : 'Claro'}
           ${theme === mode ? icon('check-circle') : ''}</button>`).join('')}
       </div>
-      <button class="switch" role="switch" aria-checked="${!motion}" data-action="motion">
-        Reduzir movimento<span></span></button>
       <button class="secondary wide" data-action="back">Voltar à agenda</button>`;
   }
 
-  return { compact, agenda, capture, alert, followup, history, settings, icon, mark, delayLabel };
+  return { compact, agenda, capture, alert, followup, history, settings, icon, mark, delayLabel, setTide };
 })();

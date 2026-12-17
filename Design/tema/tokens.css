@@ -40,9 +40,11 @@
   --loop-control: 16px;
   --loop-round: 999px;
   --loop-ease: cubic-bezier(.22, 1, .36, 1);
+  --loop-ease-in-out: cubic-bezier(.77, 0, .175, 1);
   --loop-press: 90ms;
   --loop-hover: 150ms;
   --loop-enter: 240ms;
+  --loop-tide: 620ms;
 }
 
 /* O modo pode ser aplicado na raiz ou em uma ilha isolada. */

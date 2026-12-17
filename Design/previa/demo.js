@@ -4,6 +4,9 @@
   const root = document.documentElement;
   const panel = document.querySelector('#ilha');
   const edge = panel.closest('.loop-edge');
+  const frame = panel.closest('.island-frame');
+  const tide = frame.querySelector('.tide');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   edge.insertAdjacentHTML('afterbegin', Loop.compact());
   const handle = edge.querySelector('.compact');
   handle.setAttribute('aria-controls', panel.id);
@@ -35,7 +38,7 @@
   const views = ['agenda','compacta','captura','aviso','aparencia','historico'];
   const query = new URLSearchParams(location.search);
   if (query.get('ilha') === 'clara') root.dataset.loop = 'claro';
-  let state = 'agenda', date = start, id = 3, undo, draft, motion = true, timer;
+  let state = 'agenda', date = start, id = 3, undo, draft, timer;
   let filtered = false;
   let currentAlert, followupText, hoverTimer, interrupted;
   let alerts = [];
@@ -125,8 +128,14 @@
     sceneToggle.setAttribute('aria-label', sceneToggle.title);
   }
 
+  function updateTide() {
+    const count = items.filter(item => !item.done && item.date === start).length;
+    Loop.setTide(tide, count);
+  }
+
   function render(next, {focus, animate = true, message = '', closed = false} = {}) {
     clearTimeout(timer);
+    updateTide();
     const wasClosed = panel.inert;
     if (state === 'aviso' && next !== 'aviso') {
       currentAlert = null;
@@ -154,7 +163,7 @@
       cobranca: () => Loop.followup({ text: followupText }),
       historico: () => Loop.history({ items: items.filter(i => i.done)
         .map(i => ({ ...i, dateLabel: short(i.date) })) }),
-      aparencia: () => Loop.settings({ theme, motion })
+      aparencia: () => Loop.settings({ theme })
     };
     panel.dataset.state = state;
     panel.innerHTML = layouts[state]();
@@ -162,9 +171,8 @@
     setClosed(closed);
     if (message) status.textContent = message;
 
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!wasClosed && !closed && motion && animate && !reduced && panel.animate) {
-      panel.animate([
+    if (!wasClosed && !closed && animate && !reducedMotion.matches && frame.animate) {
+      frame.animate([
         { transform: 'translateY(-5px) scale(.98, .96)', opacity: .5 },
         { transform: 'none', opacity: 1 }
       ], { duration: 240, easing: 'cubic-bezier(.22,1,.36,1)' });
@@ -212,6 +220,7 @@
       if (!filtered) date = key(now);
       start = key(now);
       if (state === 'agenda') render('agenda', { animate:false, closed:panel.inert });
+      else updateTide();
     }
     if (state === 'aviso' && currentAlert) {
       panel.querySelector('.due-date').textContent = alertDate(currentAlert) + ' às ' + currentAlert.time;
@@ -292,17 +301,12 @@
     theme: (_, button) => {
       root.dataset.loop = button.dataset.value;
       render('aparencia', { animate:false, focus: '[aria-pressed=true]' });
-    },
-    motion: () => {
-      motion = !motion;
-      root.classList.toggle('reduce', !motion);
-      render('aparencia', { animate:false, focus:'.switch' });
     }
   };
   function scrollAgenda(section, target) {
     panel.querySelector(target).focus({ preventScroll:true });
     panel.scrollTo({ top: panel.querySelector(section).offsetTop,
-      behavior: motion && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'instant' });
+      behavior: reducedMotion.matches ? 'instant' : 'smooth' });
   }
   function shiftDay(action, next) {
     filtered = action !== 'today';

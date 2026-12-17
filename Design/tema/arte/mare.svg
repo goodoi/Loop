@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-96 360 672 360" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="agua" x2="0" y2="1">
+      <stop stop-color="#88e7cb" stop-opacity=".042"/>
+      <stop offset=".52" stop-color="#88e7cb" stop-opacity=".092"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#agua)" stroke="#88e7cb" stroke-opacity=".14" vector-effect="non-scaling-stroke"
+        d="M-96 381 Q-40 374 0 366 C80 351 148 390 248 376 S397 354 480 375 Q532 388 576 367 V720 H-96Z"/>
+</svg>

@@ -2,7 +2,7 @@
 
 Software de lembretes para Windows. O ponto de partida é uma conversa com um cliente. O vendedor quer marcar a próxima ação e voltar ao orçamento.
 
-A referência principal é a tartaruga lateral branca sobre a cápsula de petróleo. A curva do casco reaparece na cápsula, na trilha das horas e na curva do barco. A ilha é o único objeto do aplicativo sobre a área de trabalho.
+A marca reúne a tartaruga de perfil e o nome Loop. Dois recortes se encontram no casco e formam três placas. O “L” termina em ponta e a haste do “p” tem corte diagonal. As versões em petróleo e branco preservam o desenho em fundos claros e escuros.
 
 ## Composição
 
@@ -11,8 +11,8 @@ A referência principal é a tartaruga lateral branca sobre a cápsula de petró
                               ↓
           ╭────────────────────────────────────╮
           │ tartaruga Loop      histórico  ⚙  ⌃│
-          │ Hoje às 10:00   Atrasado há 2 h ‹ ›│
-          │                                    │
+          │ Hoje  17 de dez                 ‹ ›│
+          │ 10:00  ·  Atrasado há 2 h          │
           │ Enviar orçamento revisado          │
           │ ↗ Eu prometi                       │
           │                                    │
@@ -30,7 +30,7 @@ A agenda destaca a pendência de prazo mais antigo entre todas as datas. Um atra
 
 O casco usa petróleo #0E191A, a tipografia usa espuma #F5FAF9, a linha de apoio usa névoa #A7B7B7. A seta de saída usa água #88E7CB e a de chegada usa céu #9BCBFF. O coral #FFAB94 assinala erros e prazos vencidos. O texto “Atrasado há 2 h” informa a duração mesmo sem distinguir a cor. A versão clara usa tintas escuras para leitura, com #AB382B para o atraso.
 
-O título do lembrete em destaque usa Newsreader em 36 px e peso 600, com 31 ou 28 px em telas menores. “Hoje” usa a mesma família em 18 px. Source Serif 4 compõe os demais textos da interface. As duas fontes variáveis são locais. O nome Loop preserva o desenho arredondado em vetor.
+O título do lembrete em destaque usa Newsreader em 36 px e peso 600, com 31 ou 28 px em telas menores. “Hoje” usa a mesma família em 30 px e peso 600, com a data ao lado. Source Serif 4 compõe os demais textos da interface. As duas fontes variáveis são locais. O nome Loop preserva o desenho arredondado em vetor.
 
 Na lista, o assunto tem 17 px. Os horários usam 15 px, algarismos tabulares e a cor de apoio. Os rótulos de responsabilidade usam 14 px.
 
@@ -52,17 +52,23 @@ A voz segue a conversa de quem envia um orçamento. “Eu prometi” identifica 
 
 Após 80 ms sobre a aba, a ilha se expande a partir do topo. A área sensível é contínua até o painel. A ilha começa a se recolher assim que o mouse sai, inclusive depois de uma alteração ou com um campo em foco. Reabrir a aba retoma o rascunho. Em telas de toque, um toque fora da ilha a recolhe. O sino reage uma vez ao aviso. O modo de movimento reduzido elimina deslocamentos.
 
+## Maré
+
+A água menta no fundo da ilha expandida indica quantos lembretes de hoje continuam pendentes. Cada um vale 10% da altura da ilha, até 50%. Entram na conta os prazos de hoje já vencidos e os que ainda vão vencer, nos dois sentidos da promessa. Consultar outra data ou rolar a lista mantém a referência no dia atual.
+
+Ao abrir a ilha ou mudar o nível, duas curvas de água deslizam em sentidos opostos e param em 620 e 770 ms. A altura responde em 240 ms. A água permanece fixa durante a rolagem e desaparece quando as pendências de hoje acabam. A Maré segue a preferência de movimento reduzido do sistema e muda de imediato ao navegar pelo teclado.
+
 ## Ondas de aviso
 
 O contorno de 104 × 7 px permanece imóvel em repouso. Quando chega um aviso, três curvas de petróleo, azul e água ocupam até 12,5 px de altura. As pontas da aba permanecem fixas. A área de interação não muda.
 
-O sinal aparece com uma transição de opacidade de 150 ms. As curvas deslizam em ciclos lineares de 4,8 s, 7,2 s e 5,76 s. A camada central corre no sentido contrário. Ao abrir o painel, o movimento cessa. Com movimento reduzido no sistema ou na ilha, o contorno ondulado fica estático.
+O sinal aparece com uma transição de opacidade de 150 ms. As curvas deslizam em ciclos lineares de 4,8 s, 7,2 s e 5,76 s. A camada central corre no sentido contrário. Ao abrir o painel, o movimento da aba cessa. Com movimento reduzido no sistema, o contorno ondulado fica estático.
 
 ## Referências do projeto
 
 - `waves.jpg` orientou o contorno inferior. `waves (2).jpg` e `waves (3).jpg` inspiraram as transparências e as curvas em planos sobrepostos.
 
-- A imagem do anexo orientou o símbolo, o sorriso, as nadadeiras, as placas do casco e a cápsula. Os desenhos `download.jpg` e `images (2).jpg` reforçaram a silhueta.
+- A referência da marca é `alternativas-loop/cascos/loop-01-placas.png`. A assinatura vetorial está em `tema/marca/loop.svg`. Nos ícones menores, o olho tem uma abertura maior para continuar visível.
 - `camera-detected-v2.png` e `weather-v2.png` orientaram hora, contraste, filete, expansão e raio.
 - `1722381267313.jpg`, `images.jpg` e `images (1).jpg` orientaram posição e presença discreta no topo do Windows.
 - `77870f16-b873-4e96-933b-861eea708225.png` mostrou como o mesmo contorno pode receber ações rápidas e um aviso.

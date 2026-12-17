@@ -38,6 +38,7 @@
     agenda: Loop.agenda({ items: items.map(item => ({ ...item, dateLabel: 'Hoje' })), dayTitle:'Hoje', shortDate:'17 de dez' }),
     aviso: Loop.alert({item:items[0], date:'Hoje'})
   };
+  for (const tide of document.querySelectorAll('.tide')) Loop.setTide(tide, items.length);
   for (const panel of document.querySelectorAll('[data-state]')) {
     panel.innerHTML = views[panel.dataset.state].replaceAll('<h1', '<h2').replaceAll('</h1>', '</h2>');
   }

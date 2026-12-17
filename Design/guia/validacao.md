@@ -1,5 +1,11 @@
 # Verificação do tema Enseada
 
+## Maré e cabeçalho da agenda
+
+- No Chrome, os três exemplos de hoje, um vencido e dois a vencer, abriram em 30%. Criar pendências de ontem ou amanhã e consultar outro dia mantiveram o nível. Cinco e seis itens de hoje marcaram 50%.
+- Testei concluir pela agenda, pela lista e pelo aviso, desfazer, reabrir, mudar o prazo e simular a virada do dia. Sem pendências de hoje, o nível chegou a 0%.
+- Conferi as duas curvas na abertura, a transição de 30% para 20%, a reversão ao desfazer e o repouso ao final. Testei o teclado e a preferência de movimento reduzido do sistema, inclusive quando ativada durante a animação. A agenda foi verificada em larguras de 320, 375, 390, 460, 510, 768 e 1440 px.
+
 ## Lembrete em destaque
 
 - O Chrome carregou a agenda com um único lembrete visível e os demais abaixo da primeira tela. A revisão de 80 combinações cobriu dez telas e estados em 320, 375, 390, 510, 511, 768, 1024 e 1440 px.
@@ -14,7 +20,7 @@
 
 ## Ondas de aviso
 
-- Na prévia do navegador integrado, o sinal foi conferido sobre os fundos de dia e de noite. A aproximação do mouse revelou o lembrete. Adiar fez a aba retornar ao repouso. Com **Reduzir movimento** ativo, as ondas ficaram paradas.
+- Na prévia do navegador integrado, o sinal foi conferido sobre os fundos de dia e de noite. A aproximação do mouse revelou o lembrete. Adiar fez a aba retornar ao repouso. Com movimento reduzido, as ondas ficaram paradas.
 - Em DOM com relógio simulado, foram verificados a chegada do prazo, o retorno do sinal após dez minutos de adiamento, a conclusão, a dispensa, o estado sem pendências e a retomada de rascunhos de lembrete e cobrança.
 - As camadas SVG usam deslocamento horizontal por CSS e a troca de estado usa opacidade. A animação não mede o layout a cada quadro. A fluidez em dispositivos físicos de diferentes capacidades não foi medida.
 
