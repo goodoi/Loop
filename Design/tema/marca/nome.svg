@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 122 48" fill="#0E191A" role="img" aria-label="Loop">
+  <g fill-rule="evenodd">
+    <path d="M0 1H9V30H26V38H4.5A4.5 4.5 0 0 1 0 33.5Z"/>
+    <path id="o" d="M42 9a15 15 0 1 0 0 30a15 15 0 1 0 0-30ZM42 16.5a6.9 7.5 0 1 0 0 15a6.9 7.5 0 1 0 0-15Z"/>
+    <use href="#o" x="32"/>
+    <path d="M92 48V24C92 15 98 9 107 9C116 9 122 15.5 122 24C122 32.5 116 39 108.5 39Q103.5 39 100.5 35.5V48ZM107 16.5a6.9 7.5 0 1 0 0 15a6.9 7.5 0 1 0 0-15Z"/>
+  </g>
+</svg>

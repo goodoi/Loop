@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR" data-loop="claro" data-type="software">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Loop · Guia visual do tema Enseada</title>
+  <meta name="description" content="Marca, paleta, tipografia e estados da ilha de lembretes do Loop.">
+  <meta name="theme-color" content="#f5faf9">
+  <link rel="icon" href="tema/marca/icone-pequeno.svg">
+  <link rel="stylesheet" href="tema/tokens.css">
+  <link rel="stylesheet" href="tema/ilha.css">
+  <link rel="stylesheet" href="guia/prancha.css">
+  <script defer src="tema/icones.js"></script>
+  <script defer src="tema/ilha.js"></script>
+  <script defer src="guia/prancha.js"></script>
+</head>
+<body>
+  <main>
+    <section class="identity">
+      <nav><a href="index.html" data-icon="arrow-left">Abrir prévia</a>
+        <a href="tema/marca/loop.svg" data-icon="download-simple" download>Baixar marca</a>
+      </nav>
+      <header>
+        <h1><img class="signature" src="tema/marca/loop.svg" alt="Loop" width="1320" height="330"></h1>
+        <p>Enseada <span>Tema para Windows</span></p>
+      </header>
+      <div class="keys">
+        <div class="label"><h2>Paleta</h2><span id="color-status" role="status">Clique para copiar</span></div>
+        <div class="samples"></div>
+      </div>
+      <div class="type">
+        <h2>Tipografia</h2>
+        <div class="specimen">
+          <div><strong>Hoje</strong><span>Newsreader</span></div>
+          <div>Source Serif 4<span>Texto e horários</span></div>
+          <p>12:00</p>
+        </div>
+      </div>
+      <div class="direction-guide">
+        <h2>Responsabilidade</h2>
+        <div class="key"><b class="out" data-icon="arrow-up-right"></b><strong>Eu prometi</strong><span>Enviar o orçamento</span></div>
+        <div class="key"><b class="in" data-icon="arrow-down-left"></b><strong>Aguardo retorno</strong><span>Receber a aprovação</span></div>
+      </div>
+    </section>
+    <section class="showcase" aria-label="Abrir estados da ilha">
+      <a class="example edge-example" href="index.html?estado=ondas" aria-label="Simular um aviso com ondas na aba">
+        <div inert class="island" data-loop="escuro" data-state="compacta"></div>
+      </a>
+      <a class="example" href="index.html?estado=agenda" aria-label="Abrir agenda">
+        <div inert class="island" data-loop="escuro" data-state="agenda"></div>
+      </a>
+      <a class="example" href="index.html?estado=aviso&amp;ilha=clara" aria-label="Abrir aviso no modo claro">
+        <div inert class="island" data-loop="claro" data-state="aviso"></div>
+      </a>
+    </section>
+  </main>
+</body>
+</html>

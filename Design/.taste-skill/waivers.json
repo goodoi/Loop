@@ -1,0 +1,17 @@
+[
+  {
+    "check": "copy-headline",
+    "target": "div#ilha > div.datebar > h1",
+    "reason": "O título Hoje identifica o dia selecionado na agenda. A prévia é o próprio componente interativo do tema, sem manchete de venda."
+  },
+  {
+    "check": "moment-none",
+    "target": "(the page)",
+    "reason": "A ilha ocupa o topo de uma área de trabalho de uma tela. A expansão e o aviso respondem a ações do usuário. Uma seção de rolagem promocional deslocaria a ilha."
+  },
+  {
+    "check": "container-edges",
+    "target": "main#top > section.hero.workspace > div.wrap",
+    "reason": "As margens simétricas passaram nas cinco larguras. Os três filhos são o salto de teclado, a ilha e os controles. O verificador exige um bloco hero-text próprio de uma página de vendas."
+  }
+]

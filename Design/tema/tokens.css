@@ -1,0 +1,94 @@
+/* Loop — Enseada. Importe este arquivo antes de ilha.css. */
+@font-face {
+  font-family: "Source Serif 4";
+  src: url("./fontes/SourceSerif4.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Newsreader";
+  src: url("./fontes/Newsreader.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+:root {
+  --loop-petroleo: #0e191a;
+  --loop-espuma: #f5faf9;
+  --loop-nevoa: #a7b7b7;
+  --loop-agua: #88e7cb;
+  --loop-ceu: #9bcbff;
+  --loop-coral: #ffab94;
+  --loop-font: "Source Serif 4", Georgia, serif;
+  --loop-today-font: "Newsreader", var(--loop-font);
+  --loop-regular: 400;
+  --loop-heading: 600;
+  --loop-tracking: 0;
+  --loop-meta: 14px;
+  --loop-body: 15px;
+  --loop-lead: 18px;
+  --loop-title: 25px;
+  --loop-unit: 4px;
+  --loop-gutter: 24px;
+  --loop-target: 44px;
+  --loop-width: 480px;
+  --loop-compact: 144px;
+  --loop-edge-gap: 14px;
+  --loop-radius: 36px;
+  --loop-control: 16px;
+  --loop-round: 999px;
+  --loop-ease: cubic-bezier(.22, 1, .36, 1);
+  --loop-press: 90ms;
+  --loop-hover: 150ms;
+  --loop-enter: 240ms;
+}
+
+/* O modo pode ser aplicado na raiz ou em uma ilha isolada. */
+:root, [data-loop="escuro"] {
+  color-scheme: dark;
+  --loop-base: var(--loop-petroleo);
+  --loop-text: var(--loop-espuma);
+  --loop-muted: var(--loop-nevoa);
+  --loop-out: var(--loop-agua);
+  --loop-in: var(--loop-ceu);
+  --loop-error: var(--loop-coral);
+  --loop-overdue: var(--loop-coral);
+  --loop-action: var(--loop-agua);
+  --loop-action-text: #092920;
+  --loop-line: rgb(218 255 249 / .13);
+  --loop-rim: rgb(226 255 249 / .19);
+  --loop-raised: #1c2829;
+  --loop-over: #293637;
+  --loop-field: #0a1213;
+  --loop-check: #75898a;
+  --loop-mark: brightness(0) invert(1);
+  --loop-shadow: 0 18px 42px -12px #00161450, 0 4px 12px -2px #00131230;
+}
+[data-loop="claro"] {
+  color-scheme: light;
+  --loop-base: var(--loop-espuma);
+  --loop-text: var(--loop-petroleo);
+  --loop-muted: #536666;
+  --loop-out: #006e59;
+  --loop-in: #215e9c;
+  --loop-error: #ab382b;
+  --loop-overdue: #ab382b;
+  --loop-action: #076955;
+  --loop-action-text: #fff;
+  --loop-line: rgb(11 42 40 / .14);
+  --loop-rim: rgb(255 255 255 / .84);
+  --loop-raised: #e5edec;
+  --loop-over: #d6e4e2;
+  --loop-field: #fff;
+  --loop-check: #617875;
+  --loop-mark: none;
+  --loop-shadow: 0 18px 42px -12px #051d2854, 0 4px 12px -2px #051d2826;
+}
+@media (max-width: 480px) {
+  :root { --loop-gutter: 16px; --loop-radius: 28px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --loop-press: 0ms; --loop-hover: 0ms; --loop-enter: 0ms; }
+}

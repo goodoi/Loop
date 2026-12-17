@@ -1,0 +1,11 @@
+{
+ "page": "index.html",
+ "url": null,
+ "root": null,
+ "kind": "software",
+ "category": "Lembretes para vendedores",
+ "primary": "Criar lembrete",
+ "rounds": 3,
+ "start": "2026-12-17T00:44:25.891Z",
+ "by": "gate.mjs --start"
+}

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-BR" data-type="software" data-loop="escuro" data-scene="dia">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="software">
+  <title>Loop · Ilha de lembretes para Windows</title>
+  <meta name="description" content="Teste o tema Enseada do Loop, com uma agenda para acompanhar o que você prometeu e os retornos que espera.">
+  <meta name="theme-color" content="#0e191a">
+  <meta property="og:title" content="Loop · Tema Enseada">
+  <meta property="og:description" content="Uma ilha para acompanhar orçamentos e retornos no Windows.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="previa/agenda.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="tema/marca/icone-pequeno.svg">
+  <link rel="stylesheet" href="tema/tokens.css">
+  <link rel="stylesheet" href="tema/ilha.css">
+  <link rel="stylesheet" href="previa/ambiente.css">
+  <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+  <script defer src="tema/icones.js"></script>
+  <script defer src="tema/ilha.js"></script>
+  <script defer src="previa/demo.js"></script>
+</head>
+<body>
+  <main id="top">
+    <section class="hero workspace" data-enter aria-label="Prévia interativa do tema Enseada">
+      <img class="layer" src="tema/arte/enseada.webp" width="1672" height="941" alt="" aria-hidden="true" data-source="ImageGen" data-subject="Enseada" fetchpriority="high">
+      <div class="wrap">
+        <a class="skip-link" href="#controles">Pular para os controles da prévia</a>
+        <div class="stage app-frame">
+          <div class="loop-edge" data-closed>
+            <div class="island" id="ilha" tabindex="-1" role="region" aria-label="Loop, lembretes para vendedores" inert></div>
+          </div>
+          <p class="sr-only" role="status" id="status"></p>
+        </div>
+        <nav class="dock" id="controles" aria-label="Controles da prévia" data-loop="escuro" tabindex="-1">
+          <button data-view="compacta" aria-label="Recolhida" title="Recolher no topo">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none"><path d="M3 5h18M7 14l5-5 5 5M12 9v11" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"/></svg>
+            <span>Recolhida</span>
+          </button>
+          <button data-view="agenda" data-icon="list-checks" aria-label="Agenda" title="Agenda"><span>Agenda</span></button>
+          <button data-view="captura" data-icon="scan" aria-label="Captura" title="Simular captura de texto"><span>Captura</span></button>
+          <button data-view="aviso" data-icon="bell-simple-ringing" aria-label="Aviso" title="Simular aviso com ondas na aba"><span>Aviso</span></button>
+          <div class="dock-line"></div>
+          <button data-scene-toggle data-icon="moon-stars" aria-label="Ver paisagem noturna" title="Ver paisagem noturna"></button>
+          <a href="guia.html" data-icon="palette" aria-label="Abrir guia visual" title="Abrir guia visual"></a>
+        </nav>
+      </div>
+    </section>
+  </main>
+  <noscript>Ative o JavaScript para experimentar a ilha.</noscript>
+</body>
+</html>

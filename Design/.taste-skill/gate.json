@@ -1,0 +1,190 @@
+{
+ "start": "2026-12-17T00:44:25.891Z",
+ "round": 2,
+ "idle": 0,
+ "errors": 0,
+ "status": "pass",
+ "history": [
+  {
+   "at": "2026-12-17T00:59:15.766Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 5,
+   "round": 1,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-17T01:03:08.811Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 1,
+   "round": 2,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-17T01:03:40.157Z",
+   "mode": "manual",
+   "status": "pass",
+   "fails": 0,
+   "round": 2,
+   "reused": true,
+   "stopHookActive": false
+  }
+ ],
+ "max": 3,
+ "marker": {
+  "page": "index.html",
+  "url": null,
+  "root": null,
+  "kind": "software",
+  "category": "Lembretes para vendedores",
+  "primary": "Criar lembrete",
+  "rounds": 3,
+  "start": "2026-12-17T00:44:25.891Z",
+  "by": "gate.mjs --start"
+ },
+ "manual": true,
+ "roundKey": "54626f216a29ccaf:5c5a9b1f",
+ "roundFree": false,
+ "idleFree": false,
+ "blockKey": null,
+ "fp": "54626f216a29ccaf",
+ "page": "index.html",
+ "found": {
+  "fails": [
+   {
+    "check": "copy-headline",
+    "where": "div#ilha > div.datebar > h1 \"Hoje\"",
+    "msg": "\"Hoje\" does not name what is sold (lembretes para vendedores, lembretes, para, vendedores, from flags)",
+    "fix": "put the category noun in the h1 (and who it is for, or where), in 2 to 8 words",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "copy-headline"
+    ],
+    "wheres": [
+     "div#ilha > div.datebar > h1 \"Hoje\""
+    ]
+   },
+   {
+    "check": "moment-none",
+    "where": "(the page)",
+    "msg": "a software page (--type) deals no moment: every kind carries one, two on a long page (moments.md)",
+    "fix": "deal one (moments.mjs pick --page software) and mount it in its own section",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "moment-none"
+    ],
+    "wheres": [
+     "(the page)"
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "main#top > section.hero.workspace > div.wrap \"Pular para os controles da prévia Hoje 1\"",
+    "msg": "the hero's .wrap holds 3 children, 0 of them .hero-text: one .hero-text and at most one strip (SR-6)",
+    "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "main#top > section.hero.workspace > div.wrap \"Pular para os controles da prévia Hoje 1\""
+    ]
+   }
+  ],
+  "warns": [
+   {
+    "check": "copy-headline",
+    "where": "div#ilha > div.datebar > h1 \"Hoje\"",
+    "msg": "the h1 has 1 word (2 to 8 read at a glance)",
+    "fix": "put the category noun in the h1 (and who it is for, or where), in 2 to 8 words",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "skip-link",
+    "where": "main#top > section.hero.workspace > div.wrap > a.skip-link \"Pular para os controles da prévia\"",
+    "msg": "the first Tab stop is \"Pular para os controles da prévia\", not a skip link: a keyboard user tabs through the whole nav on every visit",
+    "fix": "add the starter's skip link as the header's first child: <a class=\"skip-link\" href=\"#top\">Skip to content</a>",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   }
+  ],
+  "crashed": [],
+  "seconds": {
+   "consistency": 52,
+   "layout": 4
+  }
+ },
+ "open": [],
+ "waived": [
+  {
+   "check": "copy-headline",
+   "where": "div#ilha > div.datebar > h1 \"Hoje\"",
+   "msg": "\"Hoje\" does not name what is sold (lembretes para vendedores, lembretes, para, vendedores, from flags)",
+   "fix": "put the category noun in the h1 (and who it is for, or where), in 2 to 8 words",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "copy-headline"
+   ],
+   "wheres": [
+    "div#ilha > div.datebar > h1 \"Hoje\""
+   ],
+   "reason": "O título Hoje identifica o dia selecionado na agenda. A prévia é o próprio componente interativo do tema, sem manchete de venda."
+  },
+  {
+   "check": "moment-none",
+   "where": "(the page)",
+   "msg": "a software page (--type) deals no moment: every kind carries one, two on a long page (moments.md)",
+   "fix": "deal one (moments.mjs pick --page software) and mount it in its own section",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "moment-none"
+   ],
+   "wheres": [
+    "(the page)"
+   ],
+   "reason": "A ilha ocupa o topo de uma área de trabalho de uma tela. A expansão e o aviso respondem a ações do usuário. Uma seção de rolagem promocional deslocaria a ilha."
+  },
+  {
+   "check": "container-edges",
+   "where": "main#top > section.hero.workspace > div.wrap \"Pular para os controles da prévia Hoje 1\"",
+   "msg": "the hero's .wrap holds 3 children, 0 of them .hero-text: one .hero-text and at most one strip (SR-6)",
+   "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "main#top > section.hero.workspace > div.wrap \"Pular para os controles da prévia Hoje 1\""
+   ],
+   "reason": "As margens simétricas passaram nas cinco larguras. Os três filhos são o salto de teclado, a ilha e os controles. O verificador exige um bloco hero-text próprio de uma página de vendas."
+  }
+ ],
+ "warnCount": 2,
+ "at": "2026-12-17T01:03:40.158Z"
+}
