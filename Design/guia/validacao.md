@@ -1,5 +1,10 @@
 # Verificação do tema Enseada
 
+## Source Serif 4 e Figtree
+
+- Comparei a agenda, a lista, a edição, o histórico, a captura, a cobrança e o aviso com a versão anterior em 320, 375, 390, 510, 511 e 1440 px. As 42 comparações mantiveram a largura e a altura da ilha, a cor do texto base e a cor de fundo.
+- O Chrome carregou as fontes locais. Verifiquei a família calculada em “Hoje”, nos títulos dos lembretes, nos horários, nos rótulos, nos campos e nos botões.
+
 ## Lembrete em destaque
 
 - O Chrome carregou a agenda com um único lembrete visível e os demais abaixo da primeira tela. A revisão de 80 combinações cobriu dez telas e estados em 320, 375, 390, 510, 511, 768, 1024 e 1440 px.

@@ -84,11 +84,13 @@ const Loop = (() => {
       </div>`;
   }
 
+  const dayText = label => `<span${label === 'Hoje' ? ' class="today"' : ''}>${safe(label)}</span>`;
+
   function remaining(items) {
     if (!items.length) return '';
     const rows = items.map((item, i) => {
       const heading = !i || item.date !== items[i-1].date;
-      return (heading && item.dateLabel ? `<li class="list-day">${safe(item.dateLabel)}</li>` : '') + row(item);
+      return (heading && item.dateLabel ? `<li class="list-day">${dayText(item.dateLabel)}</li>` : '') + row(item);
     }).join('');
     return `<section class="agenda-rest" aria-label="Outros lembretes">
       <div class="rest-head"><h2>Outros lembretes</h2>${tool('top', 'caret-up', 'Voltar ao destaque')}</div>
@@ -114,7 +116,7 @@ const Loop = (() => {
       <div class="datebar">
         <div class="deadline">
           <button class="date" data-action="today" title="${shortDate} · Ver todas as pendências">
-            ${icon('clock')}<span${dayTitle === 'Hoje' ? ' class="today"' : ''}>${dayTitle}</span>
+            ${icon('clock')}${dayText(dayTitle)}
             ${first ? `<time>às ${first.time}</time>` : ''}</button>
           ${first ? `<span class="late">${safe(first.delay || '')}</span>` : ''}
         </div>
@@ -172,7 +174,7 @@ const Loop = (() => {
        <div class="end">${tool('back', 'x', 'Fechar aviso')}</div></div>
       <div class="alert-body ${item.kind}" data-id="${item.id}">
         <div class="alert-time"><span class="ring">${icon('bell-simple-ringing')}</span>
-          <span class="due-date">${date} às ${item.time}</span><span class="late">${safe(item.delay || '')}</span></div>
+          <span class="due-date">${dayText(date)} às ${item.time}</span><span class="late">${safe(item.delay || '')}</span></div>
         <h1>${safe(item.text)}</h1>${direction(item)}
         <div class="actions">
           <button class="secondary" data-action="snooze">${icon('clock-countdown')}Adiar 10 min</button>

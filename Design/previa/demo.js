@@ -214,7 +214,9 @@
       if (state === 'agenda') render('agenda', { animate:false, closed:panel.inert });
     }
     if (state === 'aviso' && currentAlert) {
-      panel.querySelector('.due-date').textContent = alertDate(currentAlert) + ' às ' + currentAlert.time;
+      const day = panel.querySelector('.due-date > span');
+      day.textContent = alertDate(currentAlert);
+      day.classList.toggle('today', day.textContent === 'Hoje');
     }
     for (const node of panel.querySelectorAll('[data-id] .late')) {
       const item = items.find(i => i.id === Number(node.closest('[data-id]').dataset.id));
