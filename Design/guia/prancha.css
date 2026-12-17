@@ -36,7 +36,7 @@ main { display: grid; grid-template-columns: 45% 55%; min-height: 100vh; }
 .sample:hover .swatch { transform: translateY(-3px); }
 .sample:active .swatch { transform: scale(.96); }
 .specimen { display: flex; gap: 20px; align-items: center; margin-top: 16px; }
-.specimen strong { font: var(--loop-heading) 34px/1 var(--loop-serif); letter-spacing: -.035em; }
+.specimen strong { font: var(--loop-heading) 34px/1 var(--loop-today-font); letter-spacing: -.035em; }
 .specimen div { display: grid; font-size: 22px; gap: 4px; }
 .specimen p { margin-left: auto; font-size: 30px; font-variant-numeric: tabular-nums; }
 .direction-guide h2 { margin-bottom: 12px; }

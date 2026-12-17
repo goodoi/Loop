@@ -127,19 +127,14 @@
 .island .list-day { font-size: 15px; color: var(--loop-muted); margin-top: 10px; }
 .island .datebar { gap: 6px; margin-top: 14px; }
 .island .deadline { display: flex; align-items: center; flex-wrap: wrap; column-gap: 9px; }
-.island .today, .island .subject strong, .island .history strong,
-.island .alert-body :is(h1,h2), .island textarea[name="text"]:not(:placeholder-shown) {
-  font-family: var(--loop-serif);
-}
-.island .datebar .today { font-size: 18px; padding-top: .14em; }
-.island :is(.due-date,.list-day) .today { line-height: 1; }
+.island .datebar .today { font-family: var(--loop-today-font); font-size: 18px; padding-top: .14em; }
 .island .date { color: var(--loop-muted); font-size: 16px; border-radius: 8px; gap: 5px; }
 .island .date time { white-space: nowrap; }
 .island .date .icon { margin-right: 3px; }
 .island .date:hover { color: var(--loop-text); }
 .island .datebar .icon { width: 17px; }
 .island .lead-title {
-  font: var(--loop-heading) 36px/1.06 var(--loop-serif);
+  font: var(--loop-heading) 36px/1.06 var(--loop-today-font);
   letter-spacing: -.032em; margin: 8px 0 10px;
 }
 .island .lead-title button {
@@ -358,7 +353,7 @@
   .island { padding-top: 8px; }
   .agenda-face, .agenda-rest { padding-top: 8px; }
   .island .datebar { margin-top: 8px; }
-  .island .deadline { padding-block: 6px; letter-spacing: -.015em; }
+  .island .deadline { padding-block: 6px; }
   .island .deadline .date { min-height: 28px; }
   .island .lead-title { font-size: 31px; }
   .island .lead-actions { gap: 4px; flex-wrap: wrap; }
@@ -374,7 +369,7 @@
 }
 @media (max-width: 379px) {
   .island .kinds,.island .when,.island .actions { grid-template-columns: 1fr; }
-  .island .lead-title { font-size: 28px; letter-spacing: -.04em; }
+  .island .lead-title { font-size: 28px; }
   .island .lead-actions button:not(.complete) .icon { display: none; }
   .island .lead-actions .complete { padding-inline: 9px; }
   .island .more { gap: 3px; }

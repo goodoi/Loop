@@ -30,7 +30,7 @@ A agenda destaca a pendência de prazo mais antigo entre todas as datas. Um atra
 
 O casco usa petróleo #0E191A, a tipografia usa espuma #F5FAF9, a linha de apoio usa névoa #A7B7B7. A seta de saída usa água #88E7CB e a de chegada usa céu #9BCBFF. O coral #FFAB94 assinala erros e prazos vencidos. O texto “Atrasado há 2 h” informa a duração mesmo sem distinguir a cor. A versão clara usa tintas escuras para leitura, com #AB382B para o atraso.
 
-Source Serif 4 aparece apenas em “Hoje” e nos títulos dos lembretes. O título em destaque usa 36 px e peso 600, com 31 ou 28 px em telas menores. “Hoje” usa 18 px no cabeçalho da agenda. Figtree compõe o restante da interface, incluindo horários, botões e rótulos. As duas fontes variáveis são locais. O nome Loop preserva o desenho arredondado em vetor.
+O título do lembrete em destaque usa Newsreader em 36 px e peso 600, com 31 ou 28 px em telas menores. “Hoje” usa a mesma família em 18 px. Source Serif 4 compõe os demais textos da interface. As duas fontes variáveis são locais. O nome Loop preserva o desenho arredondado em vetor.
 
 Na lista, o assunto tem 17 px. Os horários usam 15 px, algarismos tabulares e a cor de apoio. Os rótulos de responsabilidade usam 14 px.
 

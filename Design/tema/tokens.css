@@ -7,10 +7,10 @@
   font-display: swap;
 }
 @font-face {
-  font-family: "Figtree";
-  src: url("./fontes/Figtree.woff2") format("woff2");
+  font-family: "Newsreader";
+  src: url("./fontes/Newsreader.woff2") format("woff2");
   font-style: normal;
-  font-weight: 300 900;
+  font-weight: 200 800;
   font-display: swap;
 }
 
@@ -21,8 +21,8 @@
   --loop-agua: #88e7cb;
   --loop-ceu: #9bcbff;
   --loop-coral: #ffab94;
-  --loop-font: "Figtree", sans-serif;
-  --loop-serif: "Source Serif 4", Georgia, serif;
+  --loop-font: "Source Serif 4", Georgia, serif;
+  --loop-today-font: "Newsreader", var(--loop-font);
   --loop-regular: 400;
   --loop-heading: 600;
   --loop-tracking: 0;
