@@ -1,0 +1,6 @@
+node_modules/
+src/renderer/tema/
+Design/arquivos/project.zip.zip
+build/
+dist/
+*.log

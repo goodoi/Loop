@@ -1,0 +1,26 @@
+{
+  "name": "loop-island",
+  "productName": "Loop",
+  "version": "0.1.0",
+  "description": "Lembretes locais na borda superior do Windows",
+  "private": true,
+  "main": "src/main.cjs",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "prepare:app": "node scripts/prepare.cjs",
+    "prestart": "npm run prepare:app",
+    "start": "node scripts/start.cjs",
+    "test": "node --test tests/*.test.cjs",
+    "prepack:win": "npm run prepare:app",
+    "pack:win": "node scripts/pack.mjs",
+    "zip:win": "npm run pack:win && tar.exe -a -cf dist/Loop-Windows-x64.zip -C dist Loop-win32-x64",
+    "test:desktop": "npm run prepare:app && node tests/desktop.cjs"
+  },
+  "devDependencies": {
+    "@electron/packager": "20.3.1",
+    "electron": "45.8.2",
+    "playwright-core": "1.66.1"
+  }
+}

@@ -1,0 +1,25 @@
+* { box-sizing: border-box; }
+html, body { background: transparent; height: 100%; margin: 0; overflow: hidden; }
+body { display: flex; justify-content: center; align-items: flex-start; font-family: var(--loop-font); }
+button, input, textarea { font: inherit; }
+button { border: 0; padding: 0; background: none; color: inherit; cursor: pointer; }
+.sr-only { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+.island { max-height: 100%; }
+/* O Windows ignora pixels com alfa zero. Mantenha a passagem da aba ao painel. */
+.loop-edge::before {
+  content: ""; position: absolute; inset: 0 0 auto; height: var(--loop-edge-gap);
+  background: rgb(14 25 26 / 0.004);
+}
+.loop-edge[data-closed]::before { display: none; }
+.loop-edge[data-closed] .compact { background: rgb(14 25 26 / 0.004); }
+.island-frame:has(> .island:focus-visible) { outline: 2px solid var(--loop-out); }
+.loop-edge:not([data-closed])::after {
+  content: ""; position: absolute; top: 100%; inset-inline: 0; height: var(--reach, 0px);
+}
+.island .storage-error { margin: 12px 20px; color: var(--loop-error); }
+.island .capture-hint { font-size: var(--loop-meta); color: var(--loop-muted); margin: 8px 0; }
+.island .empty p { text-wrap: balance; }
+.startup-error {
+  width: min(480px, 100%); margin: 0; padding: 20px 24px;
+  color: var(--loop-text); background: var(--loop-base); border-radius: var(--loop-radius);
+}

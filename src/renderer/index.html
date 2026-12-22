@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="pt-BR" data-loop="escuro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Loop</title>
+  <link rel="stylesheet" href="tema/tokens.css">
+  <link rel="stylesheet" href="tema/ilha.css">
+  <link rel="stylesheet" href="desktop.css">
+  <script defer src="tema/icones.js"></script>
+  <script defer src="tema/ilha.js"></script>
+  <script defer src="desktop.js"></script>
+</head>
+<body>
+  <main class="loop-edge" data-closed>
+    <div class="island-frame">
+      <div class="tide" aria-hidden="true"></div>
+      <div class="island" id="ilha" tabindex="-1" role="region" aria-label="Loop, lembretes" inert></div>
+    </div>
+  </main>
+  <p class="sr-only" role="status" id="status"></p>
+</body>
+</html>
