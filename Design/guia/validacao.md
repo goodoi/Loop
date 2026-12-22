@@ -21,21 +21,21 @@
 ## Ondas de aviso
 
 - Na prévia do navegador integrado, o sinal foi conferido sobre os fundos de dia e de noite. A aproximação do mouse revelou o lembrete. Adiar fez a aba retornar ao repouso. Com movimento reduzido, as ondas ficaram paradas.
-- Em DOM com relógio simulado, foram verificados a chegada do prazo, o retorno do sinal após dez minutos de adiamento, a conclusão, a dispensa, o estado sem pendências e a retomada de rascunhos de lembrete e cobrança.
+- Em DOM com relógio simulado, foram verificados a chegada do prazo, o retorno do sinal após dez minutos de adiamento, a conclusão, a dispensa, o estado sem pendências e a retomada do rascunho de lembrete.
 - As camadas SVG usam deslocamento horizontal por CSS e a troca de estado usa opacidade. A animação não mede o layout a cada quadro. A fluidez em dispositivos físicos de diferentes capacidades não foi medida.
 
 ## Aba superior e expansão por aproximação
 
 - No Chrome, a aba apareceu centralizada na primeira linha da página, com 7 px de altura visível, em janelas de 1440 × 900, 1365 × 768, 1024 × 600, 820 × 480, 680 × 620, 390 × 844 e 320 × 480 px. O painel recolhido deixou a página livre para cliques abaixo da aba.
 - O teste cobriu abertura sem clique, percurso até a lista, saída e retorno rápidos, clique externo, Enter, Tab, Esc e modo de movimento reduzido. O teste de toque usou emulação de 390 × 844 px.
-- A revisão do recolhimento passou por 12 ciclos de saída e reabertura em DOM simulado. O painel se recolheu na saída do mouse após cliques, edição, criação, conclusão, adiamento, navegação e troca de aparência. Os rascunhos de edição e cobrança foram preservados. Soltar o dedo na ilha manteve o painel aberto.
+- A revisão do recolhimento passou por 12 ciclos de saída e reabertura em DOM simulado. O painel se recolheu na saída do mouse após cliques, edição, criação, conclusão, adiamento, navegação e troca de aparência. O rascunho de edição foi preservado. Soltar o dedo na ilha manteve o painel aberto.
 - O relógio, a marca, o sino e o contador da antiga cápsula foram retirados da aba. A agenda continua atualizando os atrasos.
 
 ## Revisão anterior da ilha e das ações rápidas
 
 - O Chrome passou por 81 combinações de tela e largura. A prévia foi conferida em 320, 375, 390, 480, 510, 511, 681, 768, 820, 1024 e 1440 px. O guia foi conferido em 320, 390, 820 e 1440 px. Não houve rolagem horizontal na ilha, botões cortados ou sobreposição das ações com o título, o rótulo ou o atraso.
 - Os estilos calculados no computador confirmaram 16 px para a data, 14 px para a responsabilidade e 15 px para as horas, todos em peso 500. A coluna de horários usa `tabular-nums`.
-- Foram testados mouse, Tab, Enter, Esc, criação de um lembrete com 280 caracteres, edição, validação, conclusão, reabertura, aparência e recolhimento por clique externo. Reabrir a cápsula restaurou os dados em edição e o texto da cobrança. A cópia foi verificada com uma área de transferência simulada.
+- Foram testados mouse, Tab, Enter, Esc, criação de um lembrete com 280 caracteres, edição, validação, conclusão, reabertura, aparência e recolhimento por clique externo. Reabrir a cápsula restaurou os dados em edição.
 - Um relógio de teste atravessou o vencimento e a meia-noite. Foram conferidos o primeiro minuto de atraso, a atualização da cápsula, a troca de dia, o adiamento de lembretes vencidos e futuros e o retorno ao dia original ao desfazer.
 
 ## Verificações da versão anterior

@@ -40,7 +40,7 @@
   if (query.get('ilha') === 'clara') root.dataset.loop = 'claro';
   let state = 'agenda', date = start, id = 3, undo, draft, timer;
   let filtered = false;
-  let currentAlert, followupText, hoverTimer, interrupted;
+  let currentAlert, hoverTimer, interruptedDraft;
   let alerts = [];
   let lastCheck = Math.floor(Date.now() / 60000) * 60000 - 1;
   const pending = () => items.filter(i => !i.done).sort((a, b) =>
@@ -101,7 +101,7 @@
     handle.setAttribute('aria-expanded', String(!closed));
     status.textContent = closed ? 'Loop recolhido no topo' :
       ({agenda: 'Agenda de lembretes', captura: 'Captura', aviso: 'Aviso',
-        historico: 'Concluídos', aparencia: 'Aparência da ilha', cobranca: 'Cobrar retorno'})[state];
+        historico: 'Concluídos', aparencia: 'Aparência da ilha'})[state];
     syncSignal();
     if (focus) (closed ? handle : panel).focus({ preventScroll: true });
   }
@@ -139,16 +139,16 @@
     const wasClosed = panel.inert;
     if (state === 'aviso' && next !== 'aviso') {
       currentAlert = null;
-      if (interrupted && next === 'agenda') {
-        state = interrupted.state;
+      if (interruptedDraft && next === 'agenda') {
+        state = 'captura';
         panel.dataset.state = state;
-        panel.replaceChildren(...interrupted.nodes);
-        interrupted = null;
+        panel.replaceChildren(...interruptedDraft);
+        interruptedDraft = null;
         setClosed(false);
         panel.querySelector('textarea').focus({ preventScroll: true });
         return;
       }
-      interrupted = null;
+      interruptedDraft = null;
     }
     state = next;
     const now = new Date();
@@ -160,7 +160,6 @@
       captura: () => Loop.capture({ draft, editing: Boolean(draft.id) }),
       aviso: () => Loop.alert({ item: currentAlert && { ...currentAlert, delay: Loop.delayLabel(currentAlert, now) },
         date: alertDate(currentAlert) }),
-      cobranca: () => Loop.followup({ text: followupText }),
       historico: () => Loop.history({ items: items.filter(i => i.done)
         .map(i => ({ ...i, dateLabel: short(i.date) })) }),
       aparencia: () => Loop.settings({ theme })
@@ -199,8 +198,8 @@
       focus = 'textarea';
     }
     if (view === 'aviso') {
-      if (state === 'captura' || state === 'cobranca') {
-        interrupted = { state, nodes: Array.from(panel.childNodes) };
+      if (state === 'captura') {
+        interruptedDraft = Array.from(panel.childNodes);
       }
       currentAlert = alerts.shift() || agendaItems()[0] || pending()[0];
     }
@@ -280,23 +279,6 @@
       const nextDate = key(later), time = clock(later);
       commit(items.map(i => i === item ? { ...i, date: nextDate, time } : i), 'Adiado para ' + time);
     },
-    followup: item => {
-      followupText = `Olá! Você tem alguma atualização sobre “${item.text}”? Quando puder, me dê um retorno, por favor.`;
-      render('cobranca', { focus:'textarea' });
-    },
-    copy: async () => {
-      const field = panel.querySelector('textarea');
-      const note = panel.querySelector('#copy-status');
-      const text = field.value.trim();
-      if (!text) return;
-      try {
-        await navigator.clipboard.writeText(text);
-        if (field.value.trim() === text) note.textContent = 'Texto copiado.';
-      } catch {
-        field.select();
-        note.textContent = 'Pressione Ctrl + C para copiar o texto selecionado.';
-      }
-    },
     undo: () => { undo?.(); undo = null; render('agenda', { focus:'.new', animate:false }); },
     theme: (_, button) => {
       root.dataset.loop = button.dataset.value;
@@ -334,13 +316,6 @@
   edge.addEventListener('click', event => {
     if (event.target === edge && !panel.inert) setClosed(true);
   });
-  panel.addEventListener('input', event => {
-    if (state !== 'cobranca') return;
-    const empty = !event.target.value.trim();
-    panel.querySelector('[data-action=copy]').disabled = empty;
-    panel.querySelector('#copy-status').textContent = empty ? 'Escreva a mensagem.' : 'Revise o texto e copie para a conversa.';
-  });
-
   panel.addEventListener('submit', event => {
     event.preventDefault();
     const form = event.target;

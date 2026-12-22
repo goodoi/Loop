@@ -67,7 +67,6 @@ const Loop = (() => {
       </button>
       <div class="quick" role="group" aria-label="Ações de ${label}">
         <button data-action="snooze" title="Adiar 10 minutos" aria-label="Adiar 10 minutos">${icon('clock-countdown')}Adiar</button>
-        ${item.kind === 'in' ? `<button data-action="followup" title="Preparar mensagem de cobrança">${icon('chat-circle-text')}Cobrar</button>` : ''}
       </div>
       <button class="finish" data-action="finish" aria-label="Concluir ${label}" title="Concluir">
         ${shell}
@@ -80,7 +79,6 @@ const Loop = (() => {
       <div class="lead-actions">
         <button class="primary complete" data-action="finish">${shell}Concluir</button>
         <button data-action="snooze" title="Adiar 10 minutos" aria-label="Adiar 10 minutos">${icon('clock-countdown')}Adiar</button>
-        ${item.kind === 'in' ? `<button data-action="followup">${icon('chat-circle-text')}Cobrar</button>` : ''}
       </div>`;
   }
 
@@ -188,18 +186,6 @@ const Loop = (() => {
       </div>`;
   }
 
-  function followup({ text }) {
-    return `${top('Cobrar retorno', mark(true))}
-      <label class="field followup">Mensagem
-        <textarea rows="5" name="message" aria-describedby="copy-status">${safe(text)}</textarea>
-      </label>
-      <p id="copy-status" class="copy-status" role="status">Revise o texto e copie para a conversa.</p>
-      <div class="actions">
-        <button class="secondary" data-action="back">Voltar</button>
-        <button class="primary" data-action="copy" ${text.trim() ? '' : 'disabled'}>${icon('copy-simple')}Copiar texto</button>
-      </div>`;
-  }
-
   function history({ items }) {
     return `${top('Concluídos', mark(true))}${items.length ? `<ul class="history">
       ${items.map(item => `<li data-id="${item.id}" class="${item.kind}">
@@ -223,5 +209,5 @@ const Loop = (() => {
       <button class="secondary wide" data-action="back">Voltar à agenda</button>`;
   }
 
-  return { compact, agenda, capture, alert, followup, history, settings, icon, mark, delayLabel, setTide };
+  return { compact, agenda, capture, alert, history, settings, icon, mark, delayLabel, setTide };
 })();

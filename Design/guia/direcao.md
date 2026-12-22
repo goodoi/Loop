@@ -41,7 +41,6 @@ Um traço fino separa a agenda de “Novo lembrete”, uma ação de texto com o
 | Recolhida | Aba discreta na borda superior | Aproximar o mouse, tocar ou ativar pelo teclado retoma a tela anterior |
 | Aviso na aba | Três ondas sob a borda | Abrir a ilha mostra o lembrete. Fechar, adiar ou concluir dispensa o aviso |
 | Agenda | Próxima ação, hora e sentido da promessa | Clique no título para editar. Concluir ou adiar recalcula o próximo destaque |
-| Cobrar retorno | Rascunho para quem aguarda resposta | Revisar e copiar para a conversa |
 | Captura | Trecho selecionado e horário | Selecionar o sentido e salvar |
 | Aviso | Assunto e prazo | Adiar ou concluir |
 | Histórico | Ações concluídas | Reabrir pelo ícone de retorno |

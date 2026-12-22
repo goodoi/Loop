@@ -325,8 +325,6 @@
 .island .empty h3 { font-size: var(--loop-lead); font-weight: var(--loop-heading); }
 .island .empty p { color: var(--loop-muted); margin-top: 4px; }
 .island .field { font-size: 15px; font-weight: var(--loop-regular); display: block; min-width: 0; }
-.island .followup { margin-top: 16px; }
-.island .copy-status { color: var(--loop-muted); margin-top: 12px; font-size: var(--loop-meta); }
 .island form { margin-top: 16px; }
 .island :is(textarea,.field input) {
   display: block; width: 100%; min-width: 0; min-height: 48px; margin-top: 8px;
